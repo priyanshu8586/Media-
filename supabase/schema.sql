@@ -150,3 +150,6 @@ $$;
 -- Only the server (service role) may call the limiter.
 revoke all on function public.check_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.check_rate_limit(text, integer, integer) to service_role;
+
+-- handle_new_user() runs only as a trigger; it must not be callable through the API.
+revoke all on function public.handle_new_user() from public, anon, authenticated;
